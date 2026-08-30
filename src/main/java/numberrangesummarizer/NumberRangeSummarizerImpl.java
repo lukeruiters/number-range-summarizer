@@ -76,13 +76,22 @@ public class NumberRangeSummarizerImpl implements NumberRangeSummarizer {
             this.end = end;
         }
 
+        private static String render(int value){
+            if (value < 0){
+                return "(" + value + ")";
+            }
+            else{
+                return String.valueOf(value);
+            }
+        }
+
         @Override
         public String toString(){
             if (start == end) {
-                return String.valueOf(start);
+                return render(start);
             }
             else{
-                return start + "-" + end;
+                return render(start) + "-" + render(end);
             }
         }
     }

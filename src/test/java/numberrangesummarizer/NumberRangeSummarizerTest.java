@@ -95,4 +95,19 @@ class NumberRangeSummarizerTest {
     void summarize_nullElementsInCollection_throwsNullPointerException(){
         assertThrows(NullPointerException.class, () -> summarizer.summarizeCollection((Arrays.asList(1, null, 2))));
     }
+
+    @Test
+    void collectAndSummarize_negativeRange_bracketNegativeNumbers(){
+        assertEquals("(-3)-(-1)", summarizer.summarizeCollection(summarizer.collect("-3,-2,-1")));
+    }
+
+    @Test
+    void collectAndSummarize_singleNegativeNumber_bracketsAround(){
+        assertEquals("(-5)", summarizer.summarizeCollection(summarizer.collect("-5")));
+    }
+
+    @Test
+    void collectAndSummarize_rangeSpanningZero_bracketsOnlyNegativeNumber(){
+        assertEquals("(-1)-1", summarizer.summarizeCollection(summarizer.collect("-1,0,1")));
+    }
 }
